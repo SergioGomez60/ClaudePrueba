@@ -1,0 +1,36 @@
+<div class="container">
+  <header>
+    <h1>{{ title() }}</h1>
+    <button class="btn-dark-mode" (click)="toggleDarkMode()">
+      {{ isDarkMode() ? '☀️ Modo Claro' : '🌙 Modo Oscuro' }}
+    </button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Conexión con Backend</h2>
+      <p>Prueba la conexión con el servidor Node.js/Express</p>
+      <button class="btn-primary" (click)="testConnection()">
+        Probar Conexión
+      </button>
+
+      @if (connectionMessage()) {
+        <div class="message" [class.success]="connectionMessage() === 'Conexión exitosa'">
+          {{ connectionMessage() }}
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Información del Proyecto</h2>
+      <ul>
+        <li><strong>Frontend:</strong> Angular 19+</li>
+        <li><strong>Backend:</strong> Node.js + Express</li>
+        <li><strong>Puerto Backend:</strong> 3000</li>
+        <li><strong>Puerto Frontend:</strong> 4200</li>
+      </ul>
+    </section>
+  </main>
+
+  <router-outlet />
+</div>
